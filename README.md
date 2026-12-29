@@ -42,7 +42,7 @@ Explore spending patterns, category-wise breakdowns and monthly trends.
 Interact with your recorded expenses and budgets using the optional AI assistant.
 
 <p align="center">
-  <img src="images/clarry.png" alt="Clarry AI Assistant" width="85%">
+  <img src="templates/logo/clarry.png" alt="Clarry AI Assistant" width="85%">
 </p>
 
 ## Features
