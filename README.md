@@ -1,4 +1,6 @@
-<img src="templates/logo/SpendCraft_logo.png" alt="SpendCraft Logo" width="220">
+<p align="center">
+<img src="templates/logo/SpendCraft_logo.png" alt="SpendCraft Logo" width="60%">
+</p>
 
 # SpendCraft
 
