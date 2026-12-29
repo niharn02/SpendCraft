@@ -47,12 +47,12 @@ Interact with your recorded expenses and budgets using the optional AI assistant
 
 ## Features
 
-- **Dashboard** — Review spending summaries, budget indicators and recent activity.
-- **Transactions** — Add, edit, search and delete expenses; categorise spending and select payment methods.
-- **Budgets** — Set and review category-level monthly budgets.
-- **Analytics** — Explore monthly trends, category breakdowns, daily spending and top expenses.
-- **Credit Cards** — Add cards and monthly limits, review card-related spending and filter transactions by card. The Credit Cards page displays transaction assignments in read-only mode. Reassign a card from the Transactions page.
-- **Clarry AI Assistant (Optional)** — Ask questions about recorded expenses and budgets and use supported chatbot workflows. Requires a Groq API key and an internet connection.
+- **Dashboard**: Review spending summaries, budget indicators and recent activity.
+- **Transactions**: Add, edit, search and delete expenses; categorise spending and select payment methods.
+- **Budgets**: Set and review category-level monthly budgets.
+- **Analytics**: Explore monthly trends, category breakdowns, daily spending and top expenses.
+- **Credit Cards**: Add cards and monthly limits, review card-related spending and filter transactions by card. The Credit Cards page displays transaction assignments in read-only mode. Reassign a card from the Transactions page.
+- **Clarry AI Assistant (Optional)**: Ask questions about recorded expenses and budgets and use supported chatbot workflows. Requires a Groq API key and an internet connection.
 
 ## How SpendCraft Works
 
