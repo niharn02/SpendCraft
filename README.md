@@ -1,16 +1,10 @@
-<p align="center">
-  <img src="templates/logo/SpendCraft_logo.png" alt="SpendCraft Logo" width="120">
-</p>
+<img src="templates/logo/SpendCraft_logo.png" alt="SpendCraft Logo" width="220">
 
-<h1 align="center">SpendCraft</h1>
+# SpendCraft
 
-<p align="center">
-  A personal expense tracking and analytics application.
-</p>
+**A personal expense tracking and analytics application.**
 
-<p align="center">
-  Built with Python, Flask, SQLite and JavaScript.
-</p>
+Built with Python, Flask, SQLite and JavaScript.
 
 ---
 
@@ -27,8 +21,9 @@ It also includes **Clarry**, an optional AI assistant powered by Groq that helps
 Get an overview of your expenses, budget utilisation and recent activity.
 
 <p align="center">
-  <img src="images/Dashboard_1.png" alt="SpendCraft Dashboard - Overview" width="48%">
-  <img src="images/Dashboard_2.png" alt="SpendCraft Dashboard - Additional View" width="48%">
+  <img src="images/Dashboard_1.png" alt="SpendCraft Dashboard - Overview" width="85%">
+  
+  <img src="images/Dashboard_2.png" alt="SpendCraft Dashboard - Additional View" width="85%">
 </p>
 
 ### Analytics
