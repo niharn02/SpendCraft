@@ -1,160 +1,359 @@
 # SpendCraft
 
-SpendCraft is a personal expense-tracking application built with **Python, Flask, SQLite and a browser-based interface**. It helps you record spending, organise transactions, set budgets, review analytics and track credit-card expenses. It also includes **Clarry**, an optional AI assistant powered by Groq.
+**SpendCraft** is a personal expense-tracking and analytics application
+built with **Python, Flask, SQLite and a browser-based interface**. It
+helps you record spending, organise transactions, set budgets, review
+financial patterns and track credit-card expenses.
 
-> **Important:** SpendCraft is a manually maintained personal tracker. You enter your expenses yourself. It does not connect to banks, import statements automatically, or synchronise card transactions with card issuers.
+It also includes **Clarry**, an optional AI assistant powered by Groq
+that helps users explore their recorded expenses and budgets.
+
+> **Important:** SpendCraft is a manually maintained personal expense
+> tracker. You need to enter your expenses yourself. It does not connect
+> to banks, automatically import statements or synchronise transactions
+> with card issuers.
 
 ## Features
 
-- **Dashboard** — review spending summaries, budget indicators and recent activity.
-- **Transactions** — add, edit, search and delete expenses; categorise spending and choose a payment method.
-- **Budgets** — set and review category-level monthly budgets.
-- **Analytics** — explore monthly trends, category breakdowns, daily spending and top expenses.
-- **Credit Cards** — add cards and monthly limits, review card-related spending, and filter transactions by card. The Credit Cards page is read-only for transaction assignments; change a transaction's assigned card from the Transactions page.
-- **Clarry AI assistant (optional)** — ask questions about recorded expenses and budgets, and use supported chatbot workflows. Requires a Groq API key and an internet connection.
+-   **Dashboard** --- Review spending summaries, budget indicators and
+    recent activity.
+-   **Transactions** --- Add, edit, search and delete expenses;
+    categorise spending and select payment methods.
+-   **Budgets** --- Set and review category-level monthly budgets.
+-   **Analytics** --- Explore monthly trends, category breakdowns, daily
+    spending and top expenses.
+-   **Credit Cards** --- Add cards and monthly limits, review
+    card-related spending and filter transactions by card. The Credit
+    Cards page displays transaction assignments in read-only mode.
+    Reassign a card from the Transactions page.
+-   **Clarry AI Assistant (Optional)** --- Ask questions about recorded
+    expenses and budgets and use supported chatbot workflows. Requires a
+    Groq API key and an internet connection.
 
-## Screens and workflow
+## How SpendCraft Works
 
-1. Add your expenses from **Transactions**. Enter the amount, date, category and payment method.
-2. If the payment method is **Credit Card**, assign the relevant saved card on the Transactions page.
-3. Add your cards and monthly limits from **Credit Cards**.
-4. Use the Credit Cards page to review spending by card. Its transaction list shows which card paid for each expense but does not allow reassignment.
-5. Set monthly category budgets and review the dashboard and analytics.
-6. Optionally configure Clarry to ask questions about the data you have entered.
+SpendCraft follows a local application architecture in which the
+browser-based frontend communicates with a Flask backend through API
+endpoints. The backend handles application logic, validates requests and
+interacts with the SQLite database.
 
-## Requirements
+### 1. Expense Management
 
-- Python **3.12** is recommended (the desktop packaging script targets Python 3.12).
-- Windows, macOS or Linux for the browser-based application.
-- Internet access is required for Clarry and for installing Python dependencies. The expense tracker itself stores data locally.
-- A Groq API key is optional and only needed for Clarry.
+-   Users manually enter expenses through the Transactions interface.
+-   Expense details include the name, amount, category, date, payment
+    method and optional notes.
+-   The backend validates submitted information before storing it.
+-   Expenses can subsequently be searched, filtered, updated or deleted.
+-   Credit-card expenses can be associated with a saved card.
 
-## Run locally
+### 2. Budget Management
 
-### 1. Get the source
+-   Users create and manage monthly category budgets.
+-   Each category has a separate monthly budget allocation.
+-   SpendCraft retrieves recorded expenses and compares them against the
+    corresponding budget allocations.
+-   Budget summaries and utilisation indicators are displayed on the
+    Dashboard and Budget pages.
 
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
+### 3. Analytics and Dashboard
+
+The analytics functionality retrieves recorded expense information and
+processes it to generate:
+
+-   Total and average spending.
+-   Category-wise spending breakdowns.
+-   Daily and weekly spending summaries.
+-   Monthly spending trends and comparisons.
+-   Top expenses and payment-method summaries.
+-   Budget utilisation and spending insights.
+
+The Dashboard presents important spending and budget information in a
+consolidated view.
+
+### 4. Clarry AI Assistant
+
+Clarry provides a conversational interface for interacting with recorded
+financial information.
+
+Its workflow uses LangChain and LangGraph to interpret requests and
+coordinate the appropriate operations.
+
+The general workflow is:
+
+1.  The user submits a question or supported expense-management request.
+2.  The chatbot identifies the user's intent.
+3.  The request is routed to the relevant analytics, transaction or
+    budget workflow.
+4.  The required information is retrieved from the existing database
+    through controlled tools.
+5.  The results are processed and presented in a conversational
+    response.
+
+For supported write operations, such as adding an expense or changing a
+budget, the workflow requires explicit user approval before executing
+the operation.
+
+Clarry also includes financial-advice safety boundaries. It is intended
+to provide factual information about recorded expenses and budgets, not
+personal investment or financial recommendations.
+
+## Application Architecture
+
+SpendCraft uses the following components:
+
+  -----------------------------------------------------------------------
+  Component                           Responsibility
+  ----------------------------------- -----------------------------------
+  Frontend                            Browser-based interface built with
+                                      HTML, CSS and JavaScript
+
+  Flask                               Backend application, routing and
+                                      API endpoints
+
+  SQLite                              Local storage for expenses,
+                                      categories and budgets
+
+  Analytics module                    Spending calculations, summaries
+                                      and comparisons
+
+  Credit Card module                  Credit-card management and expense
+                                      associations
+
+  Local Settings                      Local application preferences and
+                                      configuration
+
+  LangChain                           LLM integration and chatbot tools
+
+  LangGraph                           Chatbot workflow orchestration
+
+  Groq                                LLM provider used by Clarry
+  -----------------------------------------------------------------------
+
+### High-Level Architecture Flow
+
+``` mermaid
+flowchart TD
+    A[User] --> B[SpendCraft Frontend]
+    B --> C[Flask Backend]
+    C --> D[Expense Management]
+    C --> E[Budget Management]
+    C --> F[Credit Card Management]
+    C --> G[Analytics Module]
+    C --> H[Clarry AI Assistant]
+    D --> I[(SQLite Database)]
+    E --> I
+    F --> I
+    G --> I
+    H --> J[LangGraph Workflow]
+    J --> K[Intent Classification]
+    K --> L[Financial Safety Checks]
+    L --> M[Chatbot Tools]
+    M --> I
+    M --> N[Groq LLM]
+    I --> O[Processed Results]
+    G --> O
+    N --> O
+    O --> B
+    B --> P[Dashboard and User Insights]
+```
+
+## Application Workflow
+
+1.  Add your expenses from the **Transactions** page. Enter the amount,
+    date, category and payment method.
+2.  If the payment method is **Credit Card**, assign the relevant saved
+    card from the Transactions page.
+3.  Add your credit cards and monthly limits from the **Credit Cards**
+    page.
+4.  Review spending by card. The Credit Cards page displays assigned
+    cards but does not allow transaction reassignment.
+5.  Set monthly category budgets and review your spending through the
+    Dashboard and Analytics pages.
+6.  Optionally configure Clarry to ask questions about the financial
+    information you have entered.
+
+## Clarry Chatbot Workflow
+
+The following flowchart illustrates the main stages of Clarry's
+request-handling process.
+
+``` mermaid
+flowchart TD
+    A[User submits a message] --> B[LangGraph Chatbot Workflow]
+    B --> C[Intent Classification]
+    C --> D{Identify request type}
+    D -->|Analytics| E[Analytics Workflow]
+    D -->|Transaction Query| F[Transaction Workflow]
+    D -->|Budget Query| G[Budget Workflow]
+    D -->|Write Operation| H[Expense or Budget Update Workflow]
+    E --> I[Retrieve and Process Data]
+    F --> I
+    G --> I
+    H --> J[Collect Required Details]
+    J --> K[Present Proposed Change]
+    K --> L{User Approval?}
+    L -->|Yes| M[Execute Approved Operation]
+    L -->|No| N[Cancel Operation]
+    M --> O[(SQLite Database)]
+    I --> O
+    O --> P[Prepare Response]
+    N --> P
+    P --> S[Return Response to User]
+    C --> Q[Financial Safety Checks]
+    Q --> R[Handle Unsupported Advice Requests]
+    R --> S
+```
+
+The chatbot uses controlled tools to interact with application data. It
+does not independently access bank accounts or external financial
+records.
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+``` bash
+git clone https://github.com/niharn02/SpendCraft.git
 cd SpendCraft
 ```
 
-Alternatively, download and extract the repository ZIP, then open a terminal in the `SpendCraft` project folder.
+Alternatively, download the repository ZIP and extract it to your
+preferred location.
 
-### 2. Create and activate a virtual environment
+### 2. Create a Virtual Environment
 
 **Windows (PowerShell):**
 
-```powershell
+``` powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux:**
 
-```bash
+``` bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
-```bash
+``` bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Configure Clarry (optional)
+### 4. Configure Clarry (Optional)
 
-Copy `.env.example` to `.env` and add your Groq API key:
+To enable the AI assistant, create a `.env` file using `.env.example` as
+a reference and add your Groq API key:
 
-```env
+``` env
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-20b
 ```
 
-You can also configure the key through the application's local Settings interface. **Never commit `.env`, API keys or other credentials to GitHub.**
+You can also configure the API key through the application's local
+Settings interface.
 
-Without a Groq key, the expense-tracking, budgets and analytics features can still be used; Clarry will not be available.
+Without a Groq API key, the expense-tracking, budgeting and analytics
+features can still be used, but Clarry will not be available.
 
-### 5. Start SpendCraft
+**Security:** Never commit your `.env` file, API keys or other
+credentials to GitHub.
 
-```bash
+### 5. Run SpendCraft
+
+``` bash
 python app.py
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
+Open the following address in your browser:
 
-On first launch, SpendCraft creates its SQLite database automatically. Your browser-based database is stored locally as `expenses.db` in the project directory. The file is excluded from Git by `.gitignore`.
+``` text
+http://127.0.0.1:5000
+```
 
-## Optional desktop application
+On first launch, SpendCraft automatically creates its SQLite database.
 
-SpendCraft includes a `desktop.py` launcher that opens the local Flask application in a native window using pywebview.
+The browser-based application's database is stored locally as
+`expenses.db` in the project directory. This file is excluded from Git
+using `.gitignore`.
 
-Install the desktop dependencies:
+## Optional Desktop Application
 
-```bash
+SpendCraft also includes an optional `desktop.py` launcher that opens
+the local Flask application inside a native desktop window using
+**pywebview**.
+
+To install the desktop dependencies:
+
+``` bash
 pip install -r requirements-desktop.txt
 ```
 
-Then launch:
+Launch the desktop application:
 
-```bash
+``` bash
 python desktop.py
 ```
 
-On Windows, the Microsoft Edge WebView2 Runtime may be required. The `build.sh` script contains the project's Windows and macOS packaging workflow and requires the platform-specific build tools used by that script.
+The desktop launcher:
 
-The desktop launcher stores its application data in the operating system's per-user application-data directory rather than inside the source folder.
+-   Opens SpendCraft in a native application window.
+-   Runs the Flask application locally.
+-   Stores application data in the operating system's per-user
+    application-data directory.
+-   Supports a single-instance launch mechanism on Windows.
 
-## Data storage and privacy
+On Windows, the Microsoft Edge WebView2 Runtime may be required.
 
-- SpendCraft uses SQLite for local expense and credit-card data.
-- The browser version creates `expenses.db` beside the application source.
-- The desktop version uses a per-user application-data directory.
-- Local settings such as the display name and saved Groq key are stored locally.
-- Do not upload your database, `.env` file, saved API key, logs or personal financial records to a public repository.
-- This project is intended for local personal use. It is not a hosted multi-user financial service, and it does not provide bank-grade account synchronisation or a managed cloud backup.
+## Data Storage and Privacy
+
+-   SpendCraft uses SQLite for local expense and credit-card data.
+-   The browser version stores its database in the project directory.
+-   The desktop version uses a per-user application-data directory.
+-   Local settings, including the display name and saved Groq API key,
+    are stored locally.
+-   Your expense records are not automatically synchronised with a cloud
+    service.
+-   Keep your database, API keys, logs and personal financial records
+    private.
+
+**Important:** Back up your database securely. Deleting your local
+application data or database may permanently remove your recorded
+expenses.
 
 ## Limitations
 
-- **Manual entry:** you must add expenses yourself. There is no automatic bank, UPI, bank-statement or credit-card transaction import.
-- **No issuer synchronisation:** card balances, statements, due dates and payments are not fetched from banks or card providers.
-- **Local data:** the standard setup stores data on your device. Back up your database securely; uninstalling or deleting local application data may remove your records.
-- **AI assistant:** Clarry depends on Groq availability, a valid API key and an internet connection. AI responses can be inaccurate; verify financial figures against the recorded transactions.
-- **Single-user design:** the local application is designed for one person's use on their device. Do not expose the Flask development server to the public internet.
-- **Not financial advice:** SpendCraft is an organisational tool, not a financial adviser or a substitute for professional financial advice.
+SpendCraft is designed as a personal expense-tracking application. It
+has the following limitations:
 
-## Project structure
-
-```text
-SpendCraft/
-├── app.py                    # Flask application and API routes
-├── database.py               # SQLite database operations
-├── analytics.py              # Spending analytics
-├── credit_cards.py           # Credit-card management and API
-├── local_settings.py         # Local preferences and Groq key settings
-├── desktop.py                # Optional native desktop launcher
-├── auth.py                   # Supabase token-verification helpers (not enabled by default)
-├── chatbot/
-│   ├── config.py              # Groq model configuration
-│   ├── graph.py               # Clarry LangGraph workflow
-│   ├── tools.py               # Chatbot tools
-│   ├── advanced_analytics.py  # Advanced analytics support
-│   ├── memory.py
-│   ├── safety.py
-│   └── status.py
-├── static/                    # Frontend JavaScript, fonts and app icons
-├── templates/
-│   └── index.html             # Main application interface
-├── tests/                     # All automated tests (kept out of the application root)
-├── requirements.txt
-├── requirements-desktop.txt
-└── .env.example
-```
+-   **Manual Expense Entry:** Users must enter their expenses
+    themselves. There is no automatic expense tracking or bank
+    transaction import.
+-   **No Bank Integration:** SpendCraft does not connect directly to
+    banks, UPI applications or financial institutions.
+-   **No Automatic Statement Import:** Bank statements and credit-card
+    statements are not automatically imported or synchronised.
+-   **No Real-Time Balance Verification:** Credit-card balances,
+    outstanding amounts, due dates and payments are not fetched from
+    card providers.
+-   **Local Data Storage:** The standard application stores financial
+    records locally on the user's device. Users are responsible for
+    maintaining backups.
+-   **AI Assistant Dependency:** Clarry requires a valid Groq API key
+    and an internet connection. AI-generated responses may occasionally
+    be inaccurate.
+-   **Single-User Design:** The application is intended for personal use
+    on an individual device. It is not designed as a hosted multi-user
+    financial service.
 
 ## Tests
 
-All automated tests are kept together in the `tests/` directory (26 test modules). Install the development dependencies (including `pytest`) with:
+All automated tests are kept together in the `tests/` directory (26 test
+modules). Install the development dependencies, including `pytest`,
+with:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -163,21 +362,92 @@ pytest
 
 To run a specific test file, use its path inside `tests/`, for example:
 
-```bash
+``` bash
 pytest tests/test_analytics_layer.py
 
 # Run the budget-query tests
 pytest tests/test_budget_query_node.py tests/test_budget_query_node_legacy.py
 ```
 
-Some tests exercise chatbot graph behaviour and may require additional configuration or isolation from personal data. Do not run tests against a database containing real expenses. The standalone Groq connectivity check is intentionally not included in the default test run because it makes a live API request.
+Some tests exercise chatbot graph behaviour and may require additional
+configuration or isolation from personal data. Do not run tests against
+a database containing real expenses.
 
-## Security notes
+The standalone Groq connectivity check is intentionally not included in
+the default test run because it makes a live API request.
 
-- Keep all API keys private and rotate any key that has accidentally been committed or shared.
-- Keep local databases and user settings out of version control.
-- Run the app on localhost only. Do not deploy this local personal application as a public service without first implementing and reviewing authentication, authorisation, per-user data isolation, CSRF protections, deployment configuration and production operations.
+## Financial Disclaimer
+
+SpendCraft is an expense-tracking and budgeting tool intended for
+informational and personal record-keeping purposes only. It does not
+provide financial, investment, tax or legal advice.
+
+All analytics, spending summaries, budget indicators and AI-generated
+insights are based on the information entered by the user and may
+contain inaccuracies. Users should independently verify important
+financial information and should not rely solely on SpendCraft or its AI
+assistant, Clarry, when making financial decisions.
+
+The application does not connect directly to banks or financial
+institutions to verify transactions, balances or statements. Users are
+responsible for maintaining accurate records and making their own
+financial decisions.
+
+## Security Notes
+
+-   Never commit API keys, passwords, database files or other sensitive
+    information.
+-   Keep your `.env` file private.
+-   Rotate any API key that has accidentally been exposed.
+-   Run the application on localhost only.
+-   Do not expose the Flask development server to the public internet.
+
+Before deploying SpendCraft as a public multi-user service, additional
+authentication, authorisation, per-user data isolation, CSRF protection,
+deployment configuration and production security measures would be
+required.
+
+## Project Structure
+
+``` text
+SpendCraft/
+├── app.py
+├── auth.py
+├── database.py
+├── analytics.py
+├── credit_cards.py
+├── desktop.py
+├── local_settings.py
+│
+├── chatbot/
+│   ├── config.py
+│   ├── graph.py
+│   ├── tools.py
+│   ├── advanced_analytics.py
+│   ├── memory.py
+│   ├── safety.py
+│   └── status.py
+│
+├── static/
+│   └── Frontend assets, JavaScript, fonts and icons
+│
+├── templates/
+│   └── index.html
+│
+├── tests/
+│   └── Automated test modules
+│
+├── requirements.txt
+├── requirements-dev.txt
+├── requirements-desktop.txt
+├── pytest.ini
+├── .env.example
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
 ## Licence
 
-This project is distributed under the MIT License. See [LICENSE](LICENSE).
+SpendCraft is distributed under the **MIT License**. See the
+[LICENSE](LICENSE) file for details.
