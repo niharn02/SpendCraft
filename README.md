@@ -101,33 +101,16 @@ personal investment or financial recommendations.
 
 SpendCraft uses the following components:
 
-  -----------------------------------------------------------------------
-  Component                           Responsibility
-  ----------------------------------- -----------------------------------
-  Frontend                            Browser-based interface built with
-                                      HTML, CSS and JavaScript
-
-  Flask                               Backend application, routing and
-                                      API endpoints
-
-  SQLite                              Local storage for expenses,
-                                      categories and budgets
-
-  Analytics module                    Spending calculations, summaries
-                                      and comparisons
-
-  Credit Card module                  Credit-card management and expense
-                                      associations
-
-  Local Settings                      Local application preferences and
-                                      configuration
-
-  LangChain                           LLM integration and chatbot tools
-
-  LangGraph                           Chatbot workflow orchestration
-
-  Groq                                LLM provider used by Clarry
-  -----------------------------------------------------------------------
+| Component | Responsibility |
+|---|---|
+| Frontend | Browser-based interface built with HTML, CSS and JavaScript |
+| Flask Backend | Application backend, routing and API endpoints |
+| SQLite | Local storage for expenses, categories and budgets |
+| Analytics Module | Spending calculations, summaries and comparisons |
+| Credit Card Module | Credit-card management and expense associations |
+| Local Settings | Local application preferences and configuration |
+| LangChain | LLM integration and chatbot tools |
+| LangGraph | Chatbot workflow orchestration |
 
 ### High-Level Architecture Flow
 
