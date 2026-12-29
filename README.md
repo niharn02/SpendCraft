@@ -157,7 +157,6 @@ SpendCraft/
 All automated tests are kept together in the `tests/` directory (26 test modules). Install the development dependencies (including `pytest`) with:
 
 ```bash
-pip install -r requirements.txt
 pip install -r requirements-dev.txt
 pytest
 ```
