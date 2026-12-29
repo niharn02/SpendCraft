@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/spendcraft-icon.png" alt="SpendCraft Logo" width="120">
+  <img src="templates/logo/SpendCraft_icon.png" alt="SpendCraft Logo" width="120">
 </p>
 
 <h1 align="center">SpendCraft</h1>
@@ -27,8 +27,8 @@ It also includes **Clarry**, an optional AI assistant powered by Groq that helps
 Get an overview of your expenses, budget utilisation and recent activity.
 
 <p align="center">
-  <img src="images/dashboard_1.png" alt="SpendCraft Dashboard - Overview" width="48%">
-  <img src="images/dashboard_2.png" alt="SpendCraft Dashboard - Additional View" width="48%">
+  <img src="images/Dashboard_1.png" alt="SpendCraft Dashboard - Overview" width="48%">
+  <img src="images/Dashboard_2.png" alt="SpendCraft Dashboard - Additional View" width="48%">
 </p>
 
 ### Analytics
@@ -36,7 +36,7 @@ Get an overview of your expenses, budget utilisation and recent activity.
 Explore spending patterns, category-wise breakdowns and monthly trends.
 
 <p align="center">
-  <img src="images/analytics.png" alt="SpendCraft Analytics" width="85%">
+  <img src="images/Analytics.png" alt="SpendCraft Analytics" width="85%">
 </p>
 
 ### Clarry AI Assistant
