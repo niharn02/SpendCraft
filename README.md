@@ -121,31 +121,9 @@ SpendCraft uses the following components:
 
 ### High-Level Architecture Flow
 
-```mermaid
-flowchart TD
-    A[User] --> B[SpendCraft Frontend]
-    B --> C[Flask Backend]
-    C --> D[Expense Management]
-    C --> E[Budget Management]
-    C --> F[Credit Card Management]
-    C --> G[Analytics Module]
-    C --> H[Clarry AI Assistant]
-    D --> I[(SQLite Database)]
-    E --> I
-    F --> I
-    G --> I
-    H --> J[LangGraph Workflow]
-    J --> K[Intent Classification]
-    K --> L[Financial Safety Checks]
-    L --> M[Chatbot Tools]
-    M --> I
-    M --> N[Groq LLM]
-    I --> O[Processed Results]
-    G --> O
-    N --> O
-    O --> B
-    B --> P[Dashboard and User Insights]
-```
+<p align="center">
+  <img src="images/SpendCraft_Architecture.png" alt="SpendCraft High-Level Architecture" width="70%">
+</p>
 
 ## Application Workflow
 
@@ -160,35 +138,11 @@ flowchart TD
 
 The following flowchart illustrates the main stages of Clarry's request-handling process.
 
-```mermaid
-flowchart TD
-    A[User submits a message] --> B[LangGraph Chatbot Workflow]
-    B --> C[Intent Classification]
-    C --> D{Identify request type}
-    D -->|Analytics| E[Analytics Workflow]
-    D -->|Transaction Query| F[Transaction Workflow]
-    D -->|Budget Query| G[Budget Workflow]
-    D -->|Write Operation| H[Expense or Budget Update Workflow]
-    E --> I[Retrieve and Process Data]
-    F --> I
-    G --> I
-    H --> J[Collect Required Details]
-    J --> K[Present Proposed Change]
-    K --> L{User Approval?}
-    L -->|Yes| M[Execute Approved Operation]
-    L -->|No| N[Cancel Operation]
-    M --> O[(SQLite Database)]
-    I --> O
-    O --> P[Prepare Response]
-    N --> P
-    P --> S[Return Response to User]
-    C --> Q[Financial Safety Checks]
-    Q --> R[Handle Unsupported Advice Requests]
-    R --> S
-```
+<p align="center">
+  <img src="images/Clarry_Workflow.png" alt="Clarry Chatbot Workflow" width=1000>
+</p>
 
 The chatbot uses controlled tools to interact with application data. It does not independently access bank accounts or external financial records.
-
 ## Installation and Setup
 
 ### 1. Clone the Repository
