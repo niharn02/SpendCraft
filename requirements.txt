@@ -1,0 +1,13 @@
+Flask
+langchain
+langchain-core
+langchain-community
+langgraph
+langchain-groq
+mcp==1.30.0
+pandas
+python-dotenv
+langgraph-checkpoint-SQLite
+psycopg[binary]>=3.2,<4
+requests>=2.31,<3
+tzdata

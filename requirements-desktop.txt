@@ -1,0 +1,11 @@
+flask
+langchain-core
+langgraph
+langgraph-checkpoint-sqlite
+langchain-groq
+python-dotenv
+requests
+pywebview==5.4
+bottle
+proxy_tools
+tzdata
