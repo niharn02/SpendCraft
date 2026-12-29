@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="templates/logo/SpendCraft_icon.png" alt="SpendCraft Logo" width="120">
+  <img src="templates/logo/SpendCraft_logo.png" alt="SpendCraft Logo" width="120">
 </p>
 
 <h1 align="center">SpendCraft</h1>
