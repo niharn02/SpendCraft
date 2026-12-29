@@ -24,7 +24,8 @@ Get an overview of your expenses, budget utilisation and recent activity.
 
 <p align="center">
   <img src="images/Dashboard_1.png" alt="SpendCraft Dashboard - Overview" width="85%">
-  
+<br>
+<br>
   <img src="images/Dashboard_2.png" alt="SpendCraft Dashboard - Additional View" width="85%">
 </p>
 
